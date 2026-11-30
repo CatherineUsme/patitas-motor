@@ -181,3 +181,15 @@ DESPUÉS de eliminar(C):
 Aunque la clase guarda una referencia directa a `this.cola`, en una **lista simplemente enlazada** cada nodo únicamente apunta hacia adelante (`.siguiente`) y **no tiene forma de mirar hacia atrás**.
 
 Al eliminar `this.cola`, es obligatorio actualizar el puntero `this.cola` hacia el **penúltimo nodo** y poner su `.siguiente = null`. Como no existe un enlace directo desde la cola hacia el penúltimo vagón, la única manera de ubicarlo es iniciar desde `this.cabeza` y recorrer toda la cadena manteniendo el puntero `anterior` hasta llegar al final ($n$ pasos).
+
+## Reto 4: Patitas v0.1 historiales completos
+
+### Punto 5: Tabla comparativa ListaEnalazada vs Arreglo
+
+| Operación | `ListaEnlazada` | Arreglo (`Array`) | Explicación de la diferencia |
+| :--- | :---: | :---: | :--- |
+| **Agregar al final** | $O(1)$ | $O(1)$ *(amortizado)* | La lista usa el puntero directo `this.cola` para enlazar al final sin recorrer nodos. El arreglo inserta directo en la última posición disponible (`push`). |
+| **Agregar al inicio** | $O(1)$ | $O(n)$ | La lista solo apunta `nuevo.siguiente = this.cabeza` y actualiza `cabeza`. El arreglo (`unshift`) debe desplazar los $n$ elementos existentes una posición a la derecha. |
+| **Acceder a la atención número $k$** | $O(n)$ | $O(1)$ | La lista no tiene índices; debe avanzar nodo por nodo desde `cabeza` hasta llegar al paso $k$. El arreglo calcula la dirección de memoria al instante (`arr[k]`). |
+| **Buscar (por condición)** | $O(n)$ | $O(n)$ | Sin orden previo ni índices auxiliares, ambas estructuras deben revisar elemento por elemento hasta encontrar coincidencia o llegar al final. |
+| **Eliminar la primera** | $O(1)$ | $O(n)$ | La lista mueve `this.cabeza = this.cabeza.siguiente` en un solo paso. El arreglo (`shift`) debe correr todos los elementos restantes una posición hacia la izquierda. |
