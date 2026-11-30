@@ -120,3 +120,64 @@ DESPUÉS de agregarAlInicio(Y):
 | `aArreglo()`           | $O(n)$ | $O(n)$  | Recorre los $n$ nodos de la lista y crea un arreglo nuevo en memoria con los $n$ elementos.       |
 | `estaVacia()`          | $O(1)$ | $O(1)$  | Evalúa en una sola comparación directa si `this.tamanio === 0` (o `this.cabeza === null`).        |
 | `obtenerTamanio()`     | $O(1)$ | $O(1)$  | Retorna directamente el contador `this.tamanio` sin necesidad de contar nodos manualmente.        |
+
+## Reto 3: Corregir el historial sin romper la cadena
+
+### Punto 3: Dibujo casos eliminar(condicion)
+
+#### Caso A: Eliminar la cabeza (`anterior === null`)
+```text
+ANTES:
+  anterior = null   actual (cabeza)
+                       ▼
+  cabeza ──────────► [ A | sig ] ──► [ B | sig ] ──► [ C | sig: null ] ◄── cola
+
+DESPUÉS de eliminar(A):
+  cabeza ──────────────────────────► [ B | sig ] ──► [ C | sig: null ] ◄── cola
+
+  ([ A ] queda sin referencias y se libera; tamanio pasa de 3 a 2)
+```
+**Caso borde adicional (único nodo en la lista):** Si la lista solo tenía a A (tamanio pasa de 1 a 0), cabeza pasa a null y cola también debe actualizarse a null.
+
+#### Caso B: Eliminar un nodo intermedio (anterior !== null y actual !== cola)
+```text
+ANTES:
+                     anterior        actual
+                        ▼               ▼
+  cabeza ──────────► [ A | sig ] ──► [ B | sig ] ──► [ C | sig: null ] ◄── cola
+
+DESPUÉS de eliminar(B):
+                     anterior
+                        ▼
+  cabeza ──────────► [ A | sig ] ──────────────────► [ C | sig: null ] ◄── cola
+                                     └──► [ B ] (desconectado)
+```
+**Cambio:** anterior.siguiente salta a actual y apunta directamente a actual.siguiente (C). Tanto cabeza como cola permanecen intactas.
+
+#### Caso C: Eliminar la cola (actual === cola con anterior !== null)
+```text
+ANTES:
+                                     anterior        actual (cola)
+                                        ▼               ▼
+  cabeza ──────────► [ A | sig ] ──► [ B | sig ] ──► [ C | sig: null ] ◄── cola
+
+DESPUÉS de eliminar(C):
+                                     anterior
+                                        ▼
+  cabeza ──────────► [ A | sig ] ──► [ B | sig: null ] ◄── cola
+                                                       └──► [ C ] (desconectado)
+```
+**Cambio:** anterior.siguiente (B.siguiente) pasa a null, y this.cola retrocede hacia anterior (B).
+
+### Punto 6: Complejidad de las operaciones y por qué eliminar la cola es $O(n)$
+
+| Método | Tiempo (Big O) | Espacio (Big O) | Justificación |
+| :--- | :---: | :---: | :--- |
+| `buscar(condicion)` | $O(n)$ | $O(1)$ | En el peor caso (el elemento está al final o no existe) recorre los $n$ nodos usando un único puntero auxiliar. |
+| `insertarDespuesDe(condicion, dato)` | $O(n)$ | $O(1)$ | Aunque enlazar el nuevo nodo es $O(1)$, primero debe buscar el nodo referencia recorriendo hasta $n$ elementos. |
+| `eliminar(condicion)` | $O(n)$ | $O(1)$ | Requiere recorrer desde `cabeza` con los punteros `anterior` y `actual` para encontrar el nodo y actualizar las referencias sin romper la cadena. |
+
+#### ¿Por qué eliminar la cola requiere recorrer toda la lista ($O(n)$)?
+Aunque la clase guarda una referencia directa a `this.cola`, en una **lista simplemente enlazada** cada nodo únicamente apunta hacia adelante (`.siguiente`) y **no tiene forma de mirar hacia atrás**.
+
+Al eliminar `this.cola`, es obligatorio actualizar el puntero `this.cola` hacia el **penúltimo nodo** y poner su `.siguiente = null`. Como no existe un enlace directo desde la cola hacia el penúltimo vagón, la única manera de ubicarlo es iniciar desde `this.cabeza` y recorrer toda la cadena manteniendo el puntero `anterior` hasta llegar al final ($n$ pasos).
