@@ -253,41 +253,24 @@ Al eliminar `this.cola`, es obligatorio actualizar el puntero `this.cola` hacia 
 * **Promedio de espera — Urgencias:** $(10 + 15 + 0) / 3 = \mathbf{8.33\text{ minutos}}$
 * **Promedio de espera — Generales:** $(0 + 75 + 80 + 100) / 4 = \mathbf{63.75\text{ minutos}}$
 
-### Punto 6: Simulación de Recepción Veterinaria
+### Punto 4: Cronograma de Atención Ejecutado 
 
-### 1. Cronograma de Atención Ejecutado (Con Prioridad por Urgencia)
+| Orden | Hora Atención | Mascota | Tipo     | Motivo                   | Hora Llegada | Espera (min) |
+| :---: | :-----------: | :------ | :------- | :----------------------- | :----------: | :----------: |
+| 1     | `8:00`        | Toby    | General  | Control de vacunas       | `8:00`       | `0`          |
+| 2     | `8:20`        | Luna    | Urgencia | Intoxicación             | `8:10`       | `10`         |
+| 3     | `8:40`        | Kira    | Urgencia | Herida en pata           | `8:25`       | `15`         |
+| 4     | `9:00`        | Rocky   | Urgencia | Dificultad para respirar | `9:00`       | `0`          |
+| 5     | `9:20`        | Max     | General  | Revisión de piel         | `8:05`       | `75`         |
+| 6     | `9:40`        | Simón   | General  | Corte de uñas            | `8:20`       | `80`         |
+| 7     | `10:00`       | Nala    | General  | Desparasitación          | `8:40`       | `80`         |
 
-La simulación modela la atención en consultorio con una duración fija de **20 minutos por consulta** y despacho prioritario de la cola de **Urgencias** sobre la cola de **Consultas Generales** (manteniendo orden FIFO dentro de cada categoría).
+### Punto 6: Comparación de Tiempos Promedio y Escenarios
 
-| Orden | Hora Atención | Mascota | Tipo | Motivo | Hora Llegada | Espera (min) |
-| :---: | :---: | :--- | :--- | :--- | :---: | :---: |
-| 1 | `8:00` | Toby | General | Control de vacunas | `8:00` | `0` |
-| 2 | `8:20` | Luna | Urgencia | Intoxicación | `8:10` | `10` |
-| 3 | `8:40` | Kira | Urgencia | Herida en pata | `8:25` | `15` |
-| 4 | `9:00` | Rocky | Urgencia | Dificultad para respirar | `9:00` | `0` |
-| 5 | `9:20` | Max | General | Revisión de piel | `8:05` | `75` |
-| 6 | `9:40` | Simón | General | Corte de uñas | `8:20` | `80` |
-| 7 | `10:00` | Nala | General | Desparasitación | `8:40` | `80` |
+| Categoría               | Total Pacientes | Suma de Espera | Promedio Manual | Promedio Simulación | Estado   |
+| :---------------------- | :-------------: | :------------: | :-------------: | :----------------:  | :------: |
+| **Urgencias**           | 3               | `25 min`       | `8.33 min`      | **`8.33 min`**      | Coincide |
+| **Consultas Generales** | 4               | `235 min`      | `58.75 min`     | **`58.75 min`**     | Coincide |
+| **Global (Todos)**      | 7               | `260 min`      | `37.14 min`     | **`37.14 min`**     | Coincide |
 
----
-
-### 2. Comparación de Tiempos Promedio y Escenarios
-
-#### A. Validación: Simulación Automatizada vs. Traza Manual
-
-| Categoría | Total Pacientes | Suma de Espera | Promedio Manual | Promedio Simulación (`node`) | Estado |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Urgencias** | 3 | `25 min` | `8.33 min` | **`8.33 min`** | Coincide |
-| **Consultas Generales** | 4 | `235 min` | `58.75 min` | **`58.75 min`** | Coincide |
-| **Global (Todos)** | 7 | `260 min` | `37.14 min` | **`37.14 min`** | Coincide |
-
-#### B. Impacto de la Prioridad: Dos Colas vs. Una Sola Cola FIFO (Sin Prioridad)
-
-Si la recepción atendiera en una única cola por orden estricto de llegada (FIFO simple: Toby $\rightarrow$ Max $\rightarrow$ Luna $\rightarrow$ Simón $\rightarrow$ Kira $\rightarrow$ Nala $\rightarrow$ Rocky), los tiempos cambiarían drásticamente:
-
-| Métrica | Con Prioridad (2 Colas) | Sin Prioridad (1 Cola FIFO) | Diferencia / Impacto |
-| :--- | :---: | :---: | :--- |
-| **Promedio Urgencias** | **`8.33 min`** | `35.00 min` | **-26.67 min** (reducción del 76 % en espera crítica) |
-| **Espera máxima Urgencia** | `15 min` (Kira) | `60 min` (Rocky) | Evita demoras de hasta 1 hora en casos graves |
-| **Promedio Generales** | **`58.75 min`** | `38.75 min` | **+20.00 min** (absorben la demora para liberar urgencias) |
-| **Promedio Global** | `37.14 min` | `37.14 min` | El tiempo total ocupado del consultorio (140 min) no cambia |
+La atencion siguio el orden estimado manualmente.
