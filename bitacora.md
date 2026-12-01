@@ -193,3 +193,46 @@ Al eliminar `this.cola`, es obligatorio actualizar el puntero `this.cola` hacia 
 | **Acceder a la atención número $k$** | $O(n)$ | $O(1)$ | La lista no tiene índices; debe avanzar nodo por nodo desde `cabeza` hasta llegar al paso $k$. El arreglo calcula la dirección de memoria al instante (`arr[k]`). |
 | **Buscar (por condición)** | $O(n)$ | $O(n)$ | Sin orden previo ni índices auxiliares, ambas estructuras deben revisar elemento por elemento hasta encontrar coincidencia o llegar al final. |
 | **Eliminar la primera** | $O(1)$ | $O(n)$ | La lista mueve `this.cabeza = this.cabeza.siguiente` en un solo paso. El arreglo (`shift`) debe correr todos los elementos restantes una posición hacia la izquierda. |
+
+## Reto 5: La sala de espera: una cola de turnos
+
+### Punto 1. Diagrama de estados de `frente` y `final`
+
+#### A. Después de encolar a Lola, Toby y Mía
+```text
+  frente                                                        final
+    │                                                             │
+    ▼                                                             ▼
+┌──────────┬─────┐      ┌──────────┬─────┐      ┌──────────┬───────────┐
+│   Lola   │ sig ┼─────►│   Toby   │ sig ┼─────►│   Mía    │ sig: null │
+└──────────┴─────┘      └──────────┴─────┘      └──────────┴───────────┘
+```
+#### B. Después de ejecutar desencolar() una vez
+```text
+                          frente                             final
+                             │                                  │
+                             ▼                                  ▼
+┌──────────┐            ┌──────────┬─────┐      ┌──────────┬───────────┐
+│   Lola   │ (atendida) │   Toby   │ sig ┼─────►│   Mía    │ sig: null │
+└──────────┘            └──────────┴─────┘      └──────────┴───────────┘
+```
+
+### Punto 5:  Comparación de rendimiento con `100.000` turnos
+
+| Implementación                  | Tiempo total | Diferencia relativa                      |
+| :-------------------------------| :----------: | :--------------------------------------: |
+| **`Cola` (enlazada con nodos)** | `2.273 ms`   | **Base (más de $230\times$ más rápida)** |
+| **Arreglo (`push` + `shift`)**  | `530.191 ms` | `~233x` más lenta                        |
+
+
+
+### Punto 6: Complejidad de cada operación y explicación de la diferencia
+
+| Operación | `Cola` (Nodos) | Arreglo (`Array`) | Justificación |
+| :--- | :---: | :---: | :--- |
+| **`encolar(dato)`** | **$O(1)$** | **$O(1)$** | La cola enlaza directo en `this.final.siguiente` y mueve el puntero `final`. El arreglo agrega al final con `.push()` sin mover elementos previos. |
+| **`desencolar()`** | **$O(1)$** | **$O(n)$** | La cola solo avanza `this.frente = this.frente.siguiente` en un paso. El arreglo (`.shift()`) elimina el índice `0` y debe desplazar los $n - 1$ elementos restantes una posición a la izquierda. |
+| **`verFrente()`** | **$O(1)$** | **$O(1)$** | Acceso directo a `this.frente.dato` o a `arreglo[0]`. |
+| **`estaVacia()`** | **$O(1)$** | **$O(1)$** | Consulta directa del contador `this.longitud === 0` o `arreglo.length === 0`. |
+| **`tamanio()`** | **$O(1)$** | **$O(1)$** | Lectura directa de la propiedad `this.longitud` o `arreglo.length`. |
+
