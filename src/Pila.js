@@ -21,7 +21,6 @@ class Pila{
         this.tope=this.tope.siguiente;
         this.longitud--;
         return sale
-
     }
 
     verTope(){
