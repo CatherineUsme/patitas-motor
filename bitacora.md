@@ -236,6 +236,8 @@ Al eliminar `this.cola`, es obligatorio actualizar el puntero `this.cola` hacia 
 | **`estaVacia()`** | **$O(1)$** | **$O(1)$** | Consulta directa del contador `this.longitud === 0` o `arreglo.length === 0`. |
 | **`tamanio()`** | **$O(1)$** | **$O(1)$** | Lectura directa de la propiedad `this.longitud` o `arreglo.length`. |
 
+---
+
 ## Reto 6: Urgencias primero — Colas con prioridad y simulación
 
 ### Punto 2: Traza manual de la mañana del sábado
@@ -274,3 +276,35 @@ Al eliminar `this.cola`, es obligatorio actualizar el puntero `this.cola` hacia 
 | **Global (Todos)**      | 7               | `260 min`      | `37.14 min`     | **`37.14 min`**     | Coincide |
 
 La atencion siguio el orden estimado manualmente.
+
+## Reto 7: Deshacer y rehacer: La Pila
+
+### Punto 1: Decisión de diseño
+
+Se decidió implementar la clase `Pila` utilizando **nodos enlazados** con un único puntero superior `this.tope` y un contador `this.longitud`
+
+* **Justificación técnica:**
+  1. **Complejidad $O(1)$ estricta:** Tanto `apilar(dato)` como `desapilar()` manipulan únicamente la referencia `this.tope` sin necesidad de recorrer la estructura ni sufrir redimensionamientos internos de memoria como ocurre ocasionalmente en los arreglos dinámicos.
+  2. **Coherencia arquitectónica:** Mantiene el mismo modelo basado en referencias (`Nodo`) utilizado en `ListaEnlazada` y `RegistroClinico`, reforzando el manejo directo de punteros.
+* **Complejidad de operaciones:**
+  * `apilar(dato)` $\rightarrow O(1)$
+  * `desapilar()` $\rightarrow O(1)$
+  * `verTope()` $\rightarrow O(1)$
+  * `estaVacia()` $\rightarrow O(1)$
+  * `tamanio()` $\rightarrow O(1)$[cite: 1, 2]
+
+### Punto 6: Traza de ejecución — Secuencia de 8 pasos (`pruebas/editor.js`)
+
+Prueba ejecutada sobre el historial de `"Lola"` con tres consultas (`A`: vacunación, `B`: control de peso, `C`: limpieza dental):
+
+| Paso | Operación | `pilaDeshacer` (Tope / Tamaño) | `pilaRehacer` (Tope / Tamaño) | Estado del Historial (`Lola`) |
+| :---: | :--- | :--- | :--- | :--- |
+| **1** | `agregar A` | `{ tipo: 'agregar', A }` (Tam: `1`) | `null` (Tam: `0`) | `[vacunación]` |
+| **2** | `agregar B` | `{ tipo: 'agregar', B }` (Tam: `2`) | `null` (Tam: `0`) | `[vacunación, control de peso]` |
+| **3** | `eliminar A` | `{ tipo: 'eliminar', A }` (Tam: `3`) | `null` (Tam: `0`) | `[control de peso]` |
+| **4** | `deshacer` | `{ tipo: 'agregar', B }` (Tam: `2`) | `{ tipo: 'eliminar', A }` (Tam: `1`) | `[control de peso, vacunación]` |
+| **5** | `deshacer` | `{ tipo: 'agregar', A }` (Tam: `1`) | `{ tipo: 'agregar', B }` (Tam: `2`) | `[vacunación]` |
+| **6** | `rehacer` | `{ tipo: 'agregar', B }` (Tam: `2`) | `{ tipo: 'eliminar', A }` (Tam: `1`) | `[vacunación, control de peso]` |
+| **7** | `agregar C` | `{ tipo: 'agregar', C }` (Tam: `3`) | `null` (Tam: `0`) | `[vacunación, control de peso, limpieza dental]` |
+| **8** | `rehacer` | `{ tipo: 'agregar', C }` (Tam: `3`) | `null` (Tam: `0`) | `[vacunación, control de peso, limpieza dental]` |
+
