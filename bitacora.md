@@ -323,3 +323,34 @@ Prueba ejecutada sobre el historial de `"Lola"` con tres consultas (`A`: vacunac
 * **`Recepcion` (`src/Recepcion.js`):** Coordina dos colas `FIFO` (`urgencias` y `generales`) para dar prioridad a las emergencias respetando el orden de llegada dentro de cada categoría.
 * **`RegistroClinico` (`src/RegistroClinico.js`):** Asocia cada mascota con su `ListaEnlazada` de atenciones mediante un `Map`.
 * **`Editor` (`src/Editor.js`):** Envuelve a `RegistroClinico` y gestiona `pilaDeshacer` y `pilaRehacer` (`LIFO`) para permitir `agregar`, `eliminar`, `deshacer` y `rehacer` de forma segura.
+
+## Reto 9: El catálogo de servicios anidado
+
+### Paso 2: Diseño recursivo de las funciones
+
+| Función | Caso base *(implícito)* | Reducción | Combinación |
+| :--- | :--- | :--- | :--- |
+| **`contarServicios(categoria)`** | `categoria.subcategorias` está vacío (`[]`): el ciclo `for...of` no se ejecuta y solo se retorna `categoria.servicios.length`. | Llamar recursivamente a `contarServicios(sub)` por cada `sub` dentro de `categoria.subcategorias`. | Iniciar `let total = categoria.servicios.length;` e ir sumando el resultado de cada llamada recursiva: `total += contarServicios(sub);`. |
+| **`listarCatalogo(categoria, nivel = 0)`** | `categoria.subcategorias` está vacío (`[]`): imprime el nombre de la categoría y sus servicios con su sangría actual, y el ciclo `for...of` no se ejecuta. | Llamar recursivamente a `listarCatalogo(sub, nivel + 1)` por cada `sub` dentro de `categoria.subcategorias`. | La sangría crece según el nivel (`"  ".repeat(nivel)`). Primero imprime la categoría actual y sus servicios (`nivel + 1`), y luego delega cada subcategoría al siguiente nivel. |
+| **`profundidad(categoria)`** | `categoria.subcategorias` está vacío (`[]`): `maxSub` se queda en `0` y la función retorna `1` (solo el nivel de esa categoría). | Llamar recursivamente a `profundidad(sub)` por cada `sub` dentro de `categoria.subcategorias`. | Calcular la mayor profundidad entre las subcategorías (`if (p > maxSub) maxSub = p;`) y retornar `1 + maxSub` (sumando el nivel actual). |
+
+### Paso 7: Traza de la pila de llamadas: `contarServicios(Cirugías)`
+
+Estructura evaluada:
+* `Cirugías` (`servicios: []`, 2 subcategorías: `"Esterilización"`, `"Limpieza dental"`)
+  * `Esterilización` (`servicios`: Gata, Perra → `2`, `subcategorias: []`)
+  * `Limpieza dental` (`servicios`: Con anestesia → `1`, `subcategorias: []`)
+
+#### Paso a paso de la pila de llamadas (LIFO)
+
+|Paso | Evento                  |  Estado de la Pila *(Call Stack)*                                    | `total`                             | Retorno                              |
+|:--- | :-----------------------| :------------------------------------------------------------------- | :---------------------------------- | :------------------------------------|
+|**1**| Llamada inicial         | `[ contarServicios("Cirugías") ]`                                    | `Cirugías: 0`                       | *(en pausa, entra al `for...of`)*    |
+|**2**| Baja a 1ra subcategoría | `[ contarServicios("Cirugías"), contarServicios("Esterilización") ]` | `Cirugías: 0`<br>`Esterilización: 2`| `subcategorias` vacío → **caso base**|
+|**3**| Termina y desapila      | `[ contarServicios("Cirugías") ]`                                    | `Cirugías: 0 + 2 = 2`               | `Esterilización` retorna **`2`**     |
+|**4**| Baja a 2da subcategoría | `[ contarServicios("Cirugías"), contarServicios("Limpieza dental") ]`|`Cirugías: 2`<br>`Limpieza dental: 1`| `subcategorias` vacío → **caso base**|
+|**5**| Termina y desapila      | `[ contarServicios("Cirugías") ]`                                    | `Cirugías: 2 + 1 = 3`               | `Limpieza dental` retorna **`1`**    |
+|**6**| Fin del for...of        | `[ ]` *(pila vacía)*                                                 | —                                   | `Cirugías` retorna **`3`**           |
+
+#### Resultado final
+`contarServicios(Cirugías)` devuelve **`3`** (2 servicios de `"Esterilización"` + 1 servicio de `"Limpieza dental"`).

@@ -49,7 +49,7 @@ patitas-motor/
 │   ├── RegistroClinico.js   # Gestión multi-mascota mediante composición y Map
 │   ├── reporte.js           # Generación del reporte clínico v0.1
 │   └── simulacion.js        # Simulación integrada de la mañana v0.2
-├── bitacora.md              # Diagramas, trazas, complejidades Big O y tabla comparativa
+├── bitacora.md              # Diagramas, trazas, complejidades Big O y tablas comparativas
 └── README.md                # Documentación general del proyecto
 ```
 
