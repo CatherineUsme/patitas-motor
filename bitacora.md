@@ -359,9 +359,9 @@ Estructura evaluada:
 
 ## Reto 10: Buscar a profundidad: rutas y paquetes
 
-### Error común: aplicar el descuento en cada llamada recursiva (Paso 6)
+### Punto 6: Error común aplicar el descuento en cada llamada recursiva
 
-En `precioPaquete(categoria)`, un error muy frecuente es multiplicar por `0.9` dentro de la propia función recursiva en lugar de separar la suma (`sumarPrecios`) del descuento final.
+En `precioPaquete(categoria)`, un error muy frecuente es multiplicar por `0.9` dentro de la propia función recursiva en lugar de separar la suma del descuento final.
 
 #### Versión incorrecta ❌ (descuento aplicado en cada nivel)
 ```javascript
@@ -375,3 +375,17 @@ function precioPaqueteMal(categoria) {
     }
     return total * 0.9; // ❌ Aplica el 10% en CADA llamada recursiva
 }
+```
+#### Ejemplo numérico sobre `"Cirugías"`
+
+Datos de la categoría `"Cirugías"`:
+* **Esterilización:** Gata (`$280.000`) + Perra (`$350.000`) = **`$630.000`**
+* **Limpieza dental:** Con anestesia (`$150.000`) = **`$150.000`**
+* **Suma real sin descuento:** `$630.000 + $150.000 = $780.000`
+
+| Enfoque | Cálculo en subcategorías | Cálculo en `"Cirugías"` | Resultado final | Descuento real |
+| :--- | :--- | :--- | :--- | :--- |
+| **Correcto** *(descuento una sola vez al final)* | `Esterilización`: `$630.000`<br>`Limpieza dental`: `$150.000` | `($630.000 + $150.000) * 0.9`<br>`= $780.000 * 0.9` | **`$702.000`** | **10%** *(correcto)* |
+| **Incorrecto** *(descuento en cada llamada)* | `Esterilización`: `$630.000 * 0.9 = $567.000`<br>`Limpieza dental`: `$150.000 * 0.9 = $135.000` | `($567.000 + $135.000) * 0.9`<br>`= $702.000 * 0.9` | **`$631.800`** | **19%** *(incorrecto)* |
+
+**Diferencia:** `$702.000 - $631.800 = $70.200` de menos cobrados por aplicar el `* 0.9` dos veces.
