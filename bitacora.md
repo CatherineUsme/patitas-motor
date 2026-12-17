@@ -308,3 +308,18 @@ Prueba ejecutada sobre el historial de `"Lola"` con tres consultas (`A`: vacunac
 | **7** | `agregar C` | `{ tipo: 'agregar', C }` (Tam: `3`) | `null` (Tam: `0`) | `[vacunación, control de peso, limpieza dental]` |
 | **8** | `rehacer` | `{ tipo: 'agregar', C }` (Tam: `3`) | `null` (Tam: `0`) | `[vacunación, control de peso, limpieza dental]` |
 
+## Reto 8: Patitas v0.2 — Arquitectura y Complejidades del Motor
+
+### Punto 6: Tabla de estructuras de datos utilizadas
+
+| Estructura          | Archivo                | Principio                       | Uso en Patitas v0.2 | Operaciones principales y complejidad |
+| :-------------------| :--------------------- | :------------------------------ | :-------------------------------------------------------- | :--- |
+| **`ListaEnlazada`** | `src/ListaEnlazada.js` | **Secuencial** *(por punteros)* | Almacena el historial clínico individual de cada mascota. | `agregarAlFinal`: $O(1)$ *(si mantiene puntero a cola)* o $O(n)$<br>`buscar(condicion)`: $O(n)$<br>`eliminar(condicion)`: $O(n)$<br>`recorrer` / `aArreglo`: $O(n)$<br>`estaVacia` / `obtenerTamanio`: $O(1)$ |
+| **`Cola`** | `src/Cola.js` | **`FIFO`** *(First In, First Out)* | Gestiona el turno de llegada en la sala de espera (`urgencias` y `generales` dentro de `Recepcion`). | `encolar`: $O(1)$<br>`desencolar`: $O(1)$<br>`verFrente`: $O(1)$<br>`estaVacia` / `tamanio`: $O(1)$ |
+| **`Pila`** | `src/Pila.js` | **`LIFO`** *(Last In, First Out)* | Soporta el historial de acciones reversibles (`pilaDeshacer` y `pilaRehacer` dentro de `Editor`). | `apilar`: $O(1)$<br>`desapilar`: $O(1)$<br>`verTope`: $O(1)$<br>`estaVacia` / `tamanio`: $O(1)$ |
+| **`Map`**  | `src/RegistroClinico.js` | **Clave → Valor** *(Hash Table)* | Indexa el historial clínico (`ListaEnlazada`) usando el nombre de la mascota como clave en `this.historiales`. | `set` / `get` / `has`: $O(1)$ promedio |
+
+#### Resumen de módulos integradores
+* **`Recepcion` (`src/Recepcion.js`):** Coordina dos colas `FIFO` (`urgencias` y `generales`) para dar prioridad a las emergencias respetando el orden de llegada dentro de cada categoría.
+* **`RegistroClinico` (`src/RegistroClinico.js`):** Asocia cada mascota con su `ListaEnlazada` de atenciones mediante un `Map`.
+* **`Editor` (`src/Editor.js`):** Envuelve a `RegistroClinico` y gestiona `pilaDeshacer` y `pilaRehacer` (`LIFO`) para permitir `agregar`, `eliminar`, `deshacer` y `rehacer` de forma segura.
