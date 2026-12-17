@@ -95,3 +95,79 @@ function profundidad(categoria){
     
 }
 console.log("\nProfundidad del catálogo:", profundidad(catalogo));
+
+function buscarServicio(categoria, nombre){
+    for (const s of categoria.servicios){
+        if (s.nombre === nombre){
+            return s;
+        }
+    }
+    for (const sub of categoria.subcategorias){
+        const encontrado = buscarServicio(sub, nombre);
+        if (encontrado !== null) return encontrado;
+    }
+    return null; 
+}
+
+console.log(buscarServicio(catalogo, "Gata"));
+
+function rutaDeServicio(categoria, nombre){
+    for (const s of categoria.servicios){
+        if (s.nombre === nombre){
+            return [categoria.nombre , s.nombre];
+        }
+    }
+    for (const sub of categoria.subcategorias){
+        const rutaSub = rutaDeServicio(sub, nombre);
+        if (rutaSub !== null) return [categoria.nombre, ...rutaSub];
+    }
+    return null; 
+}
+console.log("\nla ruta del servicio es", rutaDeServicio(catalogo, "Gata"));
+
+//funcion auxiliar Suma recursiva
+function sumarPrecios(categoria){
+    let total = 0;
+    for (const s of categoria.servicios){
+        total += s.precio
+    }
+    for (const sub of categoria.subcategorias){
+        total += sumarPrecios(sub);
+    }
+    return total 
+}
+
+function precioPaquete(categoria){
+    const total = sumarPrecios (categoria);
+    return total*0.9  //descuento
+
+}
+console.log("\nEl paquete de citugias queda en ", precioPaquete(catalogo.subcategorias[1]));
+
+function serviciosEnRango(categoria, min, max){
+    const resultado =[];
+    for (const s of categoria.servicios){
+        if (s.precio >= min &&  s.precio<=max ){
+            resultado.push(s);
+        }
+    }
+    for (const sub of categoria.subcategorias){
+        const enSub = serviciosEnRango(sub, min, max);
+        resultado.push(... enSub) //desempaca los elementos por si se encontraron mas de dos para que no quede un arreglo dentro de otro arreglo
+    }
+    return resultado;
+
+}
+
+console.log(serviciosEnRango(catalogo, 80000, 150000));
+
+module.exports = {
+    catalogo,
+    contarServicios,
+    listarCatalogo,
+    profundidad,
+    buscarServicio,
+    rutaDeServicio,
+    precioPaquete,
+    serviciosEnRango
+};

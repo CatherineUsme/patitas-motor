@@ -354,3 +354,24 @@ Estructura evaluada:
 
 #### Resultado final
 `contarServicios(Cirugías)` devuelve **`3`** (2 servicios de `"Esterilización"` + 1 servicio de `"Limpieza dental"`).
+
+
+
+## Reto 10: Buscar a profundidad: rutas y paquetes
+
+### Error común: aplicar el descuento en cada llamada recursiva (Paso 6)
+
+En `precioPaquete(categoria)`, un error muy frecuente es multiplicar por `0.9` dentro de la propia función recursiva en lugar de separar la suma (`sumarPrecios`) del descuento final.
+
+#### Versión incorrecta ❌ (descuento aplicado en cada nivel)
+```javascript
+function precioPaqueteMal(categoria) {
+    let total = 0;
+    for (const s of categoria.servicios) {
+        total += s.precio;
+    }
+    for (const sub of categoria.subcategorias) {
+        total += precioPaqueteMal(sub);
+    }
+    return total * 0.9; // ❌ Aplica el 10% en CADA llamada recursiva
+}
