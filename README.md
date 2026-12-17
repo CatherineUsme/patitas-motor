@@ -34,19 +34,68 @@ El proyecto está organizado en capas mediante **composición de clases**:
 
 ```text
 patitas-motor/
+├── pruebas/
+│   ├── cola.js              # Pruebas unitarias de Cola y Recepcion
+│   ├── editor.js            # Secuencia de 8 pasos para validar Pila y Editor
+│   ├── lista.js             # Pruebas unitarias y casos borde de ListaEnlazada
+│   └── nodos.js             # Pruebas básicas de enlace y recorrido de nodos
 ├── src/
-│   ├── Nodo.js              # Clase base del nodo (dato + puntero siguiente)
-│   ├── ListaEnlazada.js     # Implementación de la lista simplemente enlazada
 │   ├── Cola.js              # Implementación de la cola FIFO en O(1)
-│   ├── Pila.js              # Implementación de la pila LIFO en O(1)
-│   ├── RegistroClinico.js   # Gestión multi-mascota mediante composición y Map
-│   ├── Recepcion.js         # Gestión de sala de espera (urgencias y generales)
 │   ├── Editor.js            # Operaciones reversibles (deshacer / rehacer)
+│   ├── ListaEnlazada.js     # Implementación de la lista simplemente enlazada
+│   ├── Nodo.js              # Clase base del nodo (dato + puntero siguiente)
+│   ├── Pila.js              # Implementación de la pila LIFO en O(1)
+│   ├── Recepcion.js         # Gestión de sala de espera (urgencias y generales)
+│   ├── RegistroClinico.js   # Gestión multi-mascota mediante composición y Map
 │   ├── reporte.js           # Generación del reporte clínico v0.1
 │   └── simulacion.js        # Simulación integrada de la mañana v0.2
-├── pruebas/
-│   ├── lista.js             # Pruebas unitarias y casos borde de ListaEnlazada
-│   └── editor.js            # Secuencia de 8 pasos para validar Pila y Editor
 ├── bitacora.md              # Diagramas, trazas, complejidades Big O y tabla comparativa
 └── README.md                # Documentación general del proyecto
 ```
+
+## Cómo ejecutar el proyecto
+
+### 1. Requisitos previos
+* Tener instalado **Node.js**.
+* Para verificar si ya lo tienes instalado, abre una terminal y ejecuta:
+  ```bash
+  node -v
+  ```
+   (Si devuelve un numero de version como v22.22.1, esta listo para usar; de lo contrario, descargalo desde https://nodejs.org/ y reinicia VS Code).
+
+### 2. Ejecución desde la terminal
+
+1. Abre la carpeta raiz del proyecto (patitas-motor/) en Visual Studio Code.
+
+2. Abre la terminal integrada con Ctrl + ñ (teclado en español), Ctrl + ` (teclado en ingles) o desde el menu superior: Terminal > Nueva terminal.
+
+3. Asegurate de estar ubicado en la raiz del proyecto (donde estan las carpetas src/, pruebas/ y el README.md) y ejecuta el script que necesites: 
+- Simulacion completa de la mañana v0.2 (colas con prioridad de urgencias, registro en historial con Editor, simulacion de error y correccion con deshacer, validacion de sala vacia y reporte final):
+  node src/simulacion.js
+
+- Reporte clinico consolidado v0.1:
+  node src/reporte.js
+
+- Pruebas de Pila y Editor (secuencia de 8 pasos deshacer / rehacer):
+  node pruebas/editor.js
+
+- Pruebas unitarias de Cola y Recepcion:
+  node pruebas/cola.js
+
+- Pruebas unitarias y casos borde de ListaEnlazada:
+  node pruebas/lista.js
+
+- Pruebas basicas de enlace y recorrido de Nodo:
+  node pruebas/nodos.js
+
+### 3. Ejecución con boton play en  VS Code (alternativa)
+
+Si tienes instalada la extension Code Runner en Visual Studio Code:
+
+1. Abre el archivo que deseas ejecutar (por ejemplo, src/simulacion.js).
+
+2. Guarda los ultimos cambios con Ctrl + S.
+
+3. Verifica que NO tengas ningun fragmento de texto seleccionado en el editor (de lo contrario, Code Runner ejecutara solo esa linea aislada en un archivo temporal).
+
+4. Haz clic en el icono de Play (▶) en la esquina superior derecha de VS Code.
