@@ -389,3 +389,34 @@ Datos de la categoría `"Cirugías"`:
 | **Incorrecto** *(descuento en cada llamada)* | `Esterilización`: `$630.000 * 0.9 = $567.000`<br>`Limpieza dental`: `$150.000 * 0.9 = $135.000` | `($567.000 + $135.000) * 0.9`<br>`= $702.000 * 0.9` | **`$631.800`** | **19%** *(incorrecto)* |
 
 **Diferencia:** `$702.000 - $631.800 = $70.200` de menos cobrados por aplicar el `* 0.9` dos veces.
+
+## Reto 11: El historial, de forma recursiva
+
+### Punto 5: Tabla comparativa de complejidad: Iterativa vs. Recursiva
+
+| Operación                                | Tiempo (Iterativa)             | Memoria Iterativa| Tiempo Recursiva | Memoria Recursiva|
+| :----------------------------------------| :----------------------------: | :--------------: | :--------------: | :--------------: |
+| **`obtenerTamanio` / `tamanioRecursivo`**| $O(1)$ *(o $O(n)$ si recorre)* | $O(1)$           | $O(n)$           | **$O(n)$**       |
+| **`costoTotal` / `costoTotalRecursivo`** | $O(n)$                         | $O(1)$           | $O(n)$           | **$O(n)$**       |
+| **`buscar` / `buscarRecursivo`**         | $O(n)$                         | $O(1)$           | $O(n)$           | **$O(n)$**       |
+| **`imprimirAlReves`**                    | $O(n)$                         | $O(n)$           | $O(n)$           | **$O(n)$**       |
+
+* **Complejidad de tiempo:** En el peor caso, todas las operaciones que recorren nodos tienen complejidad lineal **$O(n)$** tanto en su versión iterativa como en la recursiva. La única excepción es `obtenerTamanio()`, que es **$O(1)$** porque lee directamente el contador almacenado en la clase (`this.tamanio`).
+* **Complejidad de memoria (espacio extra):**
+  * Las versiones **iterativas** (`while`) usan memoria constante **$O(1)$** porque solo mantienen un puntero (`actual`) y un acumulador.
+  * Las versiones recursivas consumen memoria proporcional al tamaño de la lista **($O(n)$)** porque van guardando cada llamada pendiente hasta llegar al final (`null`). Con muchos datos (como 100.000 nodos), ese espacio se agota y el programa falla con el error `RangeError: Maximum call stack size exceeded`.
+  * En **`imprimirAlReves`**, ambas estrategias consumen memoria **$O(n)$**: la iterativa porque requiere una estructura auxiliar explícita (arreglo o pila) y la recursiva porque delega ese almacenamiento a la pila de llamadas.
+
+  ### Punto 6: Decisión final para el motor oficial de Patitas
+
+Después de comprobar que ambas versiones dan los mismos resultados y medir el comportamiento con `100.000` registros (donde la versión recursiva lanzó `RangeError: Maximum call stack size exceeded`), esta es la decisión oficial para cada operación de `ListaEnlazada`:
+
+| Operación | Versión oficial en el motor | Justificación |
+| :--- | :--- | :--- |
+| **`obtenerTamanio()`** | **Iterativa / Contador $O(1)$** | Lee directamente `this.tamanio` en tiempo y memoria constantes ($O(1)$). Es instantánea y nunca falla sin importar cuántos registros tenga el historial. |
+| **`costoTotal()`** | **Iterativa (`while`)** | Recorre los nodos en $O(n)$ usando memoria constante ($O(1)$). Evita llenar la pila de llamadas y escala sin problemas a historiales grandes. |
+| **`buscar(condicion)`** | **Iterativa (`while`)** | También es $O(n)$ en tiempo y $O(1)$ en memoria, con retorno temprano apenas encuentra coincidencia y sin riesgo de desbordamiento de pila. |
+| **`imprimirAlReves()`** | **Iterativa con arreglo/pila** | Para imprimir en orden inverso, tanto la recursión como el arreglo auxiliar gastan memoria $O(n)$. Sin embargo, en un motor de producción es más seguro usar un **arreglo/pila explícita** (y recorrerlo hacia atrás), porque la memoria principal (heap) no tiene el límite tan pequeño de la pila de llamadas (*Call Stack*) y no se cae con más de 10.000 atenciones. |
+
+#### Conclusión
+Las versiones **recursivas** quedan como ejercicio de aprendizaje y comparación, pero en el motor oficial de `ListaEnlazada` se mantienen las **iterativas** porque ofrecen el mismo tiempo de ejecución ($O(n)$ o $O(1)$) con mucha mayor estabilidad y sin riesgo de `RangeError` ante grandes volúmenes de datos.

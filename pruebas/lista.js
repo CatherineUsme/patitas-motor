@@ -1,4 +1,5 @@
 const ListaEnlazada = require ("../src/ListaEnlazada");
+const RegistroClinico = require("../src/RegistroClinico");
 
 /*
 //casos agregarAlFinal(dato)
@@ -50,6 +51,7 @@ console.log(listaPrueba2.obtenerTamanio());
 console.log(listaPrueba2.aArreglo());
 */
 
+/*
 // Pruebas reto 3
 
 //eliminar una lista vacia
@@ -100,3 +102,48 @@ console.log("Arreglo", listaPrueba3.aArreglo());
 console.log("Eliminar algo que no existe:", listaPrueba3.eliminar(d => d.motivo === "radiografía"));
 console.log("tamaño", listaPrueba3.obtenerTamanio());
 console.log("Arreglo", listaPrueba3.aArreglo());
+*/ 
+
+//Pruebas reto 11
+const registro = new RegistroClinico();
+
+registro.registrarAtencion("Lola", { fecha: "2026-09-01", motivo: "vacunación", costo: 85000 });
+registro.registrarAtencion("Lola", { fecha: "2026-09-10", motivo: "consulta general", costo: 60000 });
+registro.registrarAtencion("Lola", { fecha: "2026-09-20", motivo: "limpieza dental", costo: 150000 });
+registro.registrarAtencion("Toby", { fecha: "2026-09-05", motivo: "desparasitación", costo: 40000 });
+registro.registrarAtencion("Toby", { fecha: "2026-09-15", motivo: "vacunación", costo: 85000 });
+registro.registrarAtencion("Mía", { fecha: "2026-09-12", motivo: "control", costo: 50000 });
+
+// Función auxiliar para comparar cada mascota
+function verificarMascota(nombre, motivoExistente, motivoInexistente) {
+    const historial = registro.obtenerHistorial(nombre);
+    console.log(`\n=== Verificando historial de ${nombre} ===`);
+
+    // Comparar tamaño
+    const tamIter = historial.obtenerTamanio();
+    const tamRec = historial.tamanioRecursivo();
+    console.log(`Tamaño: iter=${tamIter}, rec=${tamRec} -> ${tamIter === tamRec ? "OK" : "ERROR"}`);
+
+    // Comparar costo total
+    const costoIter = historial.costoTotal ? historial.costoTotal() : historial.aArreglo().reduce((s, a) => s + a.costo, 0);
+    const costoRec = historial.costoTotalRecursivo();
+    console.log(`Costo: iter=${costoIter}, rec=${costoRec} -> ${costoIter === costoRec ? "OK" : "ERROR"}`);
+
+    // Comparar búsqueda existente
+    const buscadoIter = historial.buscar ? historial.buscar(a => a.motivo === motivoExistente) : null;
+    const buscadoRec = historial.buscarRecursivo(a => a.motivo === motivoExistente);
+    const okExistente = JSON.stringify(buscadoIter) === JSON.stringify(buscadoRec);
+    console.log(`Buscar "${motivoExistente}": ${okExistente ? "OK" : "REVISAR"} ->`, buscadoRec);
+
+    // Comparar búsqueda inexistente
+    const noExisteRec = historial.buscarRecursivo(a => a.motivo === motivoInexistente);
+    console.log(`Buscar "${motivoInexistente}": ${noExisteRec === null ? "OK (null)" : "ERROR"}`);
+}
+
+verificarMascota("Lola", "consulta general", "cirugía");
+verificarMascota("Toby", "vacunación", "peluquería");
+verificarMascota("Mía", "control", "radiografía");
+
+// Probar imprimirAlReves() con el historial de Lola
+console.log("\n=== Historial de Lola al revés (más reciente a más antigua) ===");
+registro.obtenerHistorial("Lola").imprimirAlReves();
