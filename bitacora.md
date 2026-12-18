@@ -407,7 +407,8 @@ Datos de la categoría `"Cirugías"`:
   * Las versiones recursivas consumen memoria proporcional al tamaño de la lista **($O(n)$)** porque van guardando cada llamada pendiente hasta llegar al final (`null`). Con muchos datos (como 100.000 nodos), ese espacio se agota y el programa falla con el error `RangeError: Maximum call stack size exceeded`.
   * En **`imprimirAlReves`**, ambas estrategias consumen memoria **$O(n)$**: la iterativa porque requiere una estructura auxiliar explícita (arreglo o pila) y la recursiva porque delega ese almacenamiento a la pila de llamadas.
 
-  ### Punto 6: Decisión final para el motor oficial de Patitas
+
+### Punto 6: Decisión final para el motor oficial de Patitas
 
 Después de comprobar que ambas versiones dan los mismos resultados y medir el comportamiento con `100.000` registros (donde la versión recursiva lanzó `RangeError: Maximum call stack size exceeded`), esta es la decisión oficial para cada operación de `ListaEnlazada`:
 
