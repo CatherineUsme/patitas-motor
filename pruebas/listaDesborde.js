@@ -1,4 +1,4 @@
-const ListaEnlazada = require("../src/ListaEnlazada");
+const ListaEnlazada = require("../src/estructuras/ListaEnlazada");
 
 console.log("\n=== Prueba de desbordamiento (100.000 atenciones) ===");
 

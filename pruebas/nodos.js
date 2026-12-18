@@ -1,4 +1,4 @@
-const Nodo = require ("../src/Nodo")
+const Nodo = require ("../src/estructuras/Nodo")
 
 const nodo1 = new Nodo({fecha:"2026-02-02", motivo:"vacunación", veterinario:"Dra. Ríos", costo: 85000})
 const nodo2 = new Nodo({fecha:"2026-03-15", motivo:"control de peso", veterinario:"Dr. Gómez", costo: 40000})

@@ -68,7 +68,7 @@ function contarServicios(categoria){
 } 
 
 //Prueba
-console.log("Total servicios: ", contarServicios(catalogo));
+//console.log("Total servicios: ", contarServicios(catalogo));
 
 function listarCatalogo(categoria, nivel){
     const sangria = "  ".repeat(nivel);
@@ -82,8 +82,8 @@ function listarCatalogo(categoria, nivel){
 }
 
 //Prueba
-console.log("\n=== CATÁLOGO DE SERVICIOS ===");
-listarCatalogo(catalogo , 0);
+//console.log("\n=== CATÁLOGO DE SERVICIOS ===");
+//listarCatalogo(catalogo , 0);
 
 function profundidad(categoria){
     let maxSub = 0;
@@ -94,7 +94,7 @@ function profundidad(categoria){
     return 1 + maxSub;
     
 }
-console.log("\nProfundidad del catálogo:", profundidad(catalogo));
+//console.log("\nProfundidad del catálogo:", profundidad(catalogo));
 
 function buscarServicio(categoria, nombre){
     for (const s of categoria.servicios){
@@ -109,7 +109,7 @@ function buscarServicio(categoria, nombre){
     return null; 
 }
 
-console.log(buscarServicio(catalogo, "Gata"));
+//console.log(buscarServicio(catalogo, "Gata"));
 
 function rutaDeServicio(categoria, nombre){
     for (const s of categoria.servicios){
@@ -123,7 +123,7 @@ function rutaDeServicio(categoria, nombre){
     }
     return null; 
 }
-console.log("\nla ruta del servicio es", rutaDeServicio(catalogo, "Gata"));
+//console.log("\nla ruta del servicio es", rutaDeServicio(catalogo, "Gata"));
 
 //funcion auxiliar Suma recursiva
 function sumarPrecios(categoria){
@@ -142,7 +142,7 @@ function precioPaquete(categoria){
     return total*0.9  //descuento
 
 }
-console.log("\nEl paquete de citugias queda en ", precioPaquete(catalogo.subcategorias[1]));
+//console.log("\nEl paquete de citugias queda en ", precioPaquete(catalogo.subcategorias[1]));
 
 function serviciosEnRango(categoria, min, max){
     const resultado =[];
@@ -159,7 +159,7 @@ function serviciosEnRango(categoria, min, max){
 
 }
 
-console.log(serviciosEnRango(catalogo, 80000, 150000));
+//console.log(serviciosEnRango(catalogo, 80000, 150000));
 
 module.exports = {
     catalogo,

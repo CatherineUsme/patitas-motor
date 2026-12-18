@@ -420,3 +420,30 @@ Después de comprobar que ambas versiones dan los mismos resultados y medir el c
 
 #### Conclusión
 Las versiones **recursivas** quedan como ejercicio de aprendizaje y comparación, pero en el motor oficial de `ListaEnlazada` se mantienen las **iterativas** porque ofrecen el mismo tiempo de ejecución ($O(n)$ o $O(1)$) con mucha mayor estabilidad y sin riesgo de `RangeError` ante grandes volúmenes de datos.
+
+## Reto 12: Patitas v1.0: lamzamiento
+
+### Punto 6: cierre de la bitacora — Resumen de los 12 MiniRetos
+
+| MiniReto | Qué aporta | Qué construye | Cómo se integra con los siguientes |
+| :--- | :--- | :--- | :--- |
+| **1. La consulta cero** | Nodo y recorrido de una cadena | Clase `Nodo` | Es la pieza base de la lista, la cola y la pila. |
+| **2. El historial clínico como lista** | Inserción en $O(1)$ con cabeza y cola | Clase `ListaEnlazada` | Se amplía con búsqueda y eliminación en el reto 3. |
+| **3. Corregir el historial** | Búsqueda, inserción y eliminación seguras | Operaciones completas de la lista | Las usan el registro clínico y el editor. |
+| **4. Patitas v0.1** | Historiales de todas las mascotas | `RegistroClinico` y `reporte.js` | Recibe las atenciones de la recepción el Día 2. |
+| **5. La sala de espera** | Cola FIFO en $O(1)$ | Clase `Cola` | Base de la recepción con prioridad. |
+| **6. Urgencias primero** | Dos colas y simulación por tiempo | `Recepcion` y simulación | Se integra con el editor en el reto 8. |
+| **7. Deshacer y rehacer** | Pila LIFO y acciones reversibles | `Pila` y `Editor` | Corrige registros en la simulación final. |
+| **8. Patitas v0.2** | Recepción integrada con historiales | `simulacion.js` | Se muestra en la demostración final. |
+| **9. El catálogo anidado** | Recorrido recursivo de jerarquías | Módulo `Catalogo.js` | Se amplía con búsquedas en el reto 10. |
+| **10. Rutas y paquetes** | Búsquedas y cálculos recursivos | Facturación de servicios y paquetes | Se muestra en la demostración final. |
+| **11. El historial recursivo** | Recursión sobre la lista y su costo | Operaciones recursivas analizadas | Decide las versiones oficiales del motor. |
+| **12. Patitas v1.0** | Integración, pruebas y documentación | Producto final (`demo.js`, `todo.js`, `README.md`) | Cierra la semana y prepara la entrega. |
+
+#### Decisiones de diseño:
+
+* **Historiales clínicos → `ListaEnlazada` + `Map` (`RegistroClinico`):** permite insertar atenciones al final en $O(1)$ usando el puntero `cola`, mientras el `Map` ubica el historial de cada mascota en $O(1)$. Se dejaron oficiales las versiones **iterativas** para evitar desbordamientos de pila (`RangeError`) ante historiales masivos.
+* **Sala de espera y urgencias → Dos `Cola`s FIFO (`Recepcion`):** garantiza atención justa por orden de llegada ($O(1)$ al encolar y desencolar) y asegura que las urgencias siempre salgan antes que las consultas generales.
+* **Deshacer y rehacer → Dos `Pila`s LIFO (`Editor`):** la última acción registrada es siempre la primera que se deshace (`pilaDeshacer`) y la primera en recuperarse (`pilaRehacer`), todo en tiempo constante $O(1)$.
+* **Catálogo de servicios → Árbol n-ario + recursión (`Catalogo`):** refleja de forma natural la jerarquía de categorías, subcategorías y servicios, simplificando la impresión con sangría, la búsqueda de rutas y el cálculo de paquetes con descuento.
+
